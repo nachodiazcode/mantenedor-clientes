@@ -1,0 +1,49 @@
+<h2 mat-dialog-title class="text-xl font-semibold text-gray-800 mb-4">
+  {{ data ? 'Editar Cliente' : 'Nuevo Cliente' }}
+</h2>
+
+<div mat-dialog-content class="space-y-4">
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>RUT</mat-label>
+    <input matInput [(ngModel)]="cliente.rut" placeholder="12.345.678-9" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Nombre</mat-label>
+    <input matInput [(ngModel)]="cliente.nombre" placeholder="Nombre del cliente" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Tipo de Cliente</mat-label>
+    <mat-select [(ngModel)]="cliente.tipoCliente">
+      <mat-option value="Natural">Natural</mat-option>
+      <mat-option value="Empresa">Empresa</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Estado</mat-label>
+    <mat-select [(ngModel)]="cliente.estado">
+      <mat-option value="Activo">Activo</mat-option>
+      <mat-option value="Inactivo">Inactivo</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end" class="pt-4">
+  <button
+    mat-button
+    (click)="cancelar()"
+    class="text-gray-500 hover:text-gray-700 transition-all"
+  >
+    Cancelar
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    class="bg-blue-600 hover:bg-blue-700 text-white px-4"
+    (click)="guardarCliente()"
+  >
+    {{ data ? 'Actualizar' : 'Guardar' }}
+  </button>
+</div>
